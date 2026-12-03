@@ -13,9 +13,7 @@ data/slotmath.json:337	dollar_share: 0.06745908985434132	6.745908985434132	Walma
 data/slotmath.json:338	index: 1.3376313982570356	1.3376313982570356	Walmart West fair-share index (hero headline)	data/slotmath.json cells[Walmart West].index	warehouse-query	no
 data/slotmath.json:339	gap_dollars: -736201.7457802963	-736201.7457802963	Walmart West gap dollars, over-shelved (largest OVER cell)	data/slotmath.json cells[Walmart West].gap_dollars	warehouse-query	no
 data/slotmath.json:9	total_slots: 9176	9176	authorized store-SKU slots, CY2025	analysis/precompute.py over raw.distribution_log x raw.stores (SLOTS_SQL analysis/readiness_gate.py:83-84); canon distribution.authorized_store_skus_active.cy2025	warehouse-query	no
-src/routes/+page.svelte:187	50 SKUs	50	SKU universe (page footnote)	canon universe.skus_total.all_time (not vendored in this repo)	prose-only	no
 src/routes/+page.svelte:187	6 retailers	6	retailer count (page footnote)	canon universe.retailers.all_time	prose-only	no
-src/routes/+page.svelte:187	640 doors	640	store count (page footnote)	canon universe.stores_total.all_time	prose-only	no
 src/routes/+page.svelte:279	5 club cells below the 0.7 band	5	UNDER cells, CY2025 (aria-label, typed)	count(data/slotmath.json cells[verdict=UNDER])	warehouse-query	no
 src/routes/+page.svelte:279	19 in band	19	in-band cells (aria-label, typed)	count(data/slotmath.json cells[verdict=in-band])	warehouse-query	no
 src/routes/+page.svelte:279	6 above 1.3	6	OVER cells (aria-label, typed)	count(data/slotmath.json cells[verdict=OVER])	warehouse-query	no

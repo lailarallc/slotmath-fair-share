@@ -2,6 +2,7 @@
 	// Slot Math — single scrolling page, three view sections + shared CTA.
 	//   #dollarizer (V1) · #index (V2) · #heatmap (V3) · #engagement (CTA)
 	import { afterNavigate } from '$app/navigation';
+	import { universe } from '../../reference/canonical_values.json';
 	import { retailerLabel } from '$lib/displayLabels.js';
 	let { data } = $props();
 	const m = data.slotmath.metadata;
@@ -184,7 +185,7 @@
 			<p class="footnote">
 				Basis: retail scan revenue (CY2025). Over-covered = the scan-revenue scale by which a
 				cell's share of authorized slots exceeds its share of scan dollars (above the
-				{m.band_upper} band). Cinderhaven synthetic data (50 SKUs, 6 retailers, 640 doors).
+				{m.band_upper} band). Cinderhaven synthetic data ({universe.skus_total.all_time} SKUs, 6 retailers, {universe.stores_total.all_time} doors).
 			</p>
 
 			<aside class="crosslink">
