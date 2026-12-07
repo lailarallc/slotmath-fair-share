@@ -295,8 +295,9 @@ Each entry:
 - **Why:** Honest-both-ways is the product. Over-shelved shown at full size (never
   hidden), dollarized symmetric to the under-shelved side. Framing requirement that
   answers the "arguing against its own user" worry: present it as *defensive intel*,
-  never an indictment — copy frame "This is the number the buyer's category manager
-  will compute eventually. See it first, walk in with the answer." Cross-link the
+  never an indictment — copy frame ~~"This is the number the buyer's category manager
+  will compute eventually. See it first, walk in with the answer."~~ (copy frame
+  superseded 2026-12-06: the page says what the tool computes; see Reversed / Superseded) Cross-link the
   over-shelved list to the SKU Rationalization tool (fix-or-kill is the prepared
   answer). Same logic as Lift Math showing its own error at full size.
 - **Scope:** Dollarizer view + copy
@@ -553,3 +554,18 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+### 2026-12-06 — Page copy says what the tool computes, not what a buyer or category manager does
+- **Decision:** Every page sentence that described a category manager's or buyer's action
+  ("computes their own version", "pushes back", "reaches first", "a number a buyer has to
+  answer") now states what the tool computes. Meaning and numbers unchanged.
+- **Why:** A claim about what a buyer does is a claim about the outside world, and the page
+  cites no source for it. The tool's own computation needs none.
+- **Scope:** `src/routes/+page.svelte` visible copy outside the client-mode roadmap panel.
+  The roadmap panel was left unchanged pending the owner's ruling; it still has two such
+  sentences ("That gap is the buyer's real question."; "the number a category manager
+  adjudicates in the room").
+- **Supersedes:** the copy frame in "Over-shelved case gets full symmetric dollarization"
+  (2026-08-25). The defensive-intel framing itself stands.
+- **Do not:** reintroduce a buyer- or category-manager-action sentence without a source
+  opened the same day and cited with its date.

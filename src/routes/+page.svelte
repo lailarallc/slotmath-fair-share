@@ -134,8 +134,8 @@
 			<p class="hero-lede">
 				At six retailer–region cells, your authorized shelf runs ahead of your scan sales.
 				The {retailerLabel(hero.retailer, false)}'s {hero.region} region leads: {pct1(hero.slot_share)} of your slots on
-				{pct1(hero.dollar_share)} of your dollars — an index of {idx(hero.index)}. A category
-				manager computes their own version of this number from syndicated data. See it first, and
+				{pct1(hero.dollar_share)} of your dollars — an index of {idx(hero.index)}. The tool
+				computes this number from your own authorized slots and scan dollars. See it first, and
 				walk into the reset with the answer already in hand.
 			</p>
 		</div>
@@ -267,8 +267,8 @@
 
 		<p class="index-lede">
 			The club retailer is under-shelved in every region — club-normal, not an expansion order. The
-			over-covered cells (national mass retailer, regional natural grocer, Regional Group) are where a category manager pushes
-			back. Below: all {cells.length} retailer–region cells, ranked by index.
+			over-covered cells (national mass retailer, regional natural grocer, Regional Group) are where the tool
+			computes an index above the band's 1.3 ceiling. Below: all {cells.length} retailer–region cells, ranked by index.
 		</p>
 
 		<!-- Distribution strip -->
@@ -353,8 +353,8 @@
 			of shelf ahead of its sales.
 		</h2>
 		<p class="index-lede">
-			Every retailer–region cell, colored by the scan-revenue gap. Berry runs over-shelved — the
-			number a category manager reaches first, and the one to walk in with. Teal runs under-shelved
+			Every retailer–region cell, colored by the scan-revenue gap. Berry runs over-shelved: the
+			tool's defensive-intel number, and the one to walk in with. Teal runs under-shelved
 			(all club). Grey is proportional. Filter to a channel to isolate the clean grocery story.
 		</p>
 
@@ -492,8 +492,8 @@
 			</h2>
 			<p class="closing-body">
 				A within-footprint spread this wide means your slots and your sales already diverge
-				across doors. Category data — a competitor's velocity, the category's true size per
-				banner — is what turns that divergence into a number a buyer has to answer. This demo
+				across doors. With category data (a competitor's velocity, the category's true size per
+				banner), the tool's client mode computes that divergence as a category-level index for every door. This demo
 				brand clears the line: five regions, three channels. If yours does too, the paid
 				engagement prices every door against the full category, not just your own footprint.
 			</p>
