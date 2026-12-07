@@ -9,6 +9,16 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 2: sentences said what a category manager or buyer computes.
+
+**Did:** PR #1 (`pb/wording`). Six sentences now say what the tool (or, in the client-mode panel, the engagement) computes: four on the page, two in the client-mode panel per owner ruling. The rest of the panel is unchanged. DECISIONS 2026-12-06 entry records it and strikes the 2026-08-25 prescribed copy frame.
+
+**State:** PR #1 open, not merged. No CI runs on PRs here; locally 77 invariants, engagement guard, retailer-label check, pytest and build pass.
+
+**Next:** Owner merges PR #1. The client-mode panel still has long dashes in sentences not touched; left by ruling. Remove worktree `slotmath-fair-share-pb-wording` after merge.
+
 ## 2026-09-02 — Max audit fixes deployed; repo public; profile README launch entry
 
 **Started from:** v0.1.0 shipped (2026-08-27); post-launch audit + portfolio launch entry.
