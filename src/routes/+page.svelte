@@ -438,14 +438,14 @@
 			This demo measured your shelf against your own sales — a within-footprint index, on the
 			doors you already stock. It is honest, and it is blind to the rest of the category: it
 			cannot see a competitor outselling you on the same shelf, or a banner where the category
-			runs twice the size your own sales imply. That gap is the buyer's real question.
+			runs twice the size your own sales imply. The engagement computes that gap.
 		</p>
 		<p class="index-lede">
 			Bring a syndicated category extract and the engagement computes <strong>true category Fair
 			Share</strong> — your share of the category's authorized slots ÷ your share of the
 			category's sales, per retailer and region. Not "is your shelf proportional to your sales,"
-			but "is it proportional to the category's" — the number a category manager adjudicates in
-			the room.
+			but "is it proportional to the category's": the number the engagement computes for every
+			door.
 		</p>
 
 		<h3 class="roadmap-sub">The extracts it accepts — IRI, Circana, or SPINS</h3>

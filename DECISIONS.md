@@ -562,9 +562,10 @@ This preserves the history of why something is the way it is.
 - **Why:** A claim about what a buyer does is a claim about the outside world, and the page
   cites no source for it. The tool's own computation needs none.
 - **Scope:** `src/routes/+page.svelte` visible copy outside the client-mode roadmap panel.
-  The roadmap panel was left unchanged pending the owner's ruling; it still has two such
-  sentences ("That gap is the buyer's real question."; "the number a category manager
-  adjudicates in the room").
+  Owner ruling (2026-12-06) extended this to the two such sentences in the client-mode
+  roadmap panel: "That gap is the buyer's real question." became "The engagement computes
+  that gap."; "...the number a category manager adjudicates in the room." became "...the
+  number the engagement computes for every door." The rest of the panel is unchanged.
 - **Supersedes:** the copy frame in "Over-shelved case gets full symmetric dollarization"
   (2026-08-25). The defensive-intel framing itself stands.
 - **Do not:** reintroduce a buyer- or category-manager-action sentence without a source
