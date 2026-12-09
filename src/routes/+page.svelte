@@ -1,6 +1,6 @@
 <script>
 	// Slot Math — single scrolling page, three view sections + shared CTA.
-	//   #dollarizer (V1) · #index (V2) · #heatmap (V3) · #engagement (CTA)
+	//   #dollarizer (V1) · #index (V2) · #heatmap (V3)
 	import { afterNavigate } from '$app/navigation';
 	import { retailerLabel } from '$lib/displayLabels.js';
 	let { data } = $props();
@@ -91,26 +91,6 @@
 		return a >= 1e6 ? s + (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? s + Math.round(a / 1e3) + 'K' : s + Math.round(a);
 	};
 
-	function fireCta() {
-		const gc = window.goatcounter;
-		if (!gc?.count || !gc.get_data) return;
-		// Pre-registered instrumentation rule (DECISIONS 2026-08-26): the cta_click event
-		// is param-less — the URL carries the channel filter, and we never send it. count.js
-		// hardcodes `q: location.search` in get_data, so wrap it for this one call to blank q
-		// (a visitor clicking from ?channel=grocery must not leak that), then restore. Uses
-		// GoatCounter's own count() path — not a custom beacon.
-		const origGetData = gc.get_data;
-		gc.get_data = (vars) => {
-			const d = origGetData(vars);
-			d.q = '';
-			return d;
-		};
-		try {
-			gc.count({ path: 'cta_click', title: 'CTA click', event: true });
-		} finally {
-			gc.get_data = origGetData;
-		}
-	}
 </script>
 
 <nav class="subnav">
@@ -432,19 +412,19 @@
 	<section id="roadmap" class="block">
 		<p class="eyebrow">Roadmap · client mode</p>
 		<h2 class="ll-section-title roadmap-title">
-			What the paid engagement adds: true category Fair Share.
+			What category data would add: true category Fair Share.
 		</h2>
 		<p class="index-lede">
 			This demo measured your shelf against your own sales — a within-footprint index, on the
 			doors you already stock. It is honest, and it is blind to the rest of the category: it
 			cannot see a competitor outselling you on the same shelf, or a banner where the category
-			runs twice the size your own sales imply. The engagement computes that gap.
+			runs twice the size your own sales imply. Category data closes that gap.
 		</p>
 		<p class="index-lede">
-			Bring a syndicated category extract and the engagement computes <strong>true category Fair
+			With a syndicated category extract, the tool's client mode computes <strong>true category Fair
 			Share</strong> — your share of the category's authorized slots ÷ your share of the
 			category's sales, per retailer and region. Not "is your shelf proportional to your sales,"
-			but "is it proportional to the category's": the number the engagement computes for every
+			but "is it proportional to the category's": one number for every
 			door.
 		</p>
 
@@ -476,29 +456,10 @@
 			</div>
 		</div>
 		<p class="footnote">
-			Three extracts, one grain: retailer × region. The engagement maps them to the doors in this
+			Three extracts, one grain: retailer × region. Client mode maps them to the doors in this
 			demo and recomputes every index against the full category. No category data is loaded here —
 			this panel describes the inputs; it does not compute on them.
 		</p>
-	</section>
-
-	<!-- ═══ CTA / ENGAGEMENT — closing state (F2) ═════════════════════════════ -->
-	<section id="engagement" class="block">
-		<div class="closing">
-			<p class="eyebrow">The engagement</p>
-			<h2 class="ll-section-title closing-title">
-				Sell across three or more regions and two or more channels? The category math is
-				worth running.
-			</h2>
-			<p class="closing-body">
-				A within-footprint spread this wide means your slots and your sales already diverge
-				across doors. With category data (a competitor's velocity, the category's true size per
-				banner), the tool's client mode computes that divergence as a category-level index for every door. This demo
-				brand clears the line: five regions, three channels. If yours does too, the paid
-				engagement prices every door against the full category, not just your own footprint.
-			</p>
-			<a class="cta" href="#roadmap" onclick={fireCta}>See what the paid category engagement adds</a>
-		</div>
 	</section>
 </div>
 
@@ -863,20 +824,6 @@
 	.ec-b { font-family: var(--ll-sans); font-size: 14px; line-height: 1.5; color: var(--ll-london-20); margin: 0; }
 
 	/* ── Closing state / CTA (F2) ── */
-	.closing {
-		background: var(--ll-london-95);
-		border-top: 3px solid var(--ll-chicago-20);
-		padding: 24px;
-	}
-	.closing-title { color: var(--ll-london-5); margin: 8px 0 14px; max-width: var(--ll-body-max-width-wide); }
-	.closing-body {
-		font-family: var(--ll-sans);
-		font-size: 17px;
-		line-height: 1.6;
-		color: var(--ll-london-20);
-		margin: 0 0 22px;
-		max-width: var(--ll-body-max-width);
-	}
 	.cta {
 		display: inline-block;
 		background: var(--ll-chicago-20);
@@ -916,7 +863,6 @@
 		.heat-table .ban-h .chip { display: none; }
 		.heat-table .reg-h { font-size: 11px; }
 		.seg { padding: 8px 12px; font-size: 13px; }
-		.closing { padding: 20px; }
 		.chart-title { font-size: 18px; }
 	}
 </style>
