@@ -373,7 +373,7 @@
 										{usdCell(c.gap_dollars)}
 									</td>
 								{:else}
-									<td class="heat inband">—</td>
+									<td class="heat inband">n/a</td>
 								{/if}
 							{/each}
 						</tr>
