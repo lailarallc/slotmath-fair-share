@@ -108,13 +108,13 @@
 			<p class="eyebrow">Over-shelved · defensive intel</p>
 			<p class="ll-headline-number hero-number">{usdBig(hero.gap_dollars)}</p>
 			<h1 class="ll-section-title hero-find">
-				of scan revenue sits behind more shelf than it earns — at the {retailerLabel(hero.retailer, false)},
+				of scan revenue sits behind more shelf than it earns, at the {retailerLabel(hero.retailer, false)},
 				{hero.region} region.
 			</h1>
 			<p class="hero-lede">
-				At six retailer–region cells, your authorized shelf runs ahead of your scan sales.
+				At six retailer-region cells, your authorized shelf runs ahead of your scan sales.
 				The {retailerLabel(hero.retailer, false)}'s {hero.region} region leads: {pct1(hero.slot_share)} of your slots on
-				{pct1(hero.dollar_share)} of your dollars — an index of {idx(hero.index)}. The tool
+				{pct1(hero.dollar_share)} of your dollars, an index of {idx(hero.index)}. The tool
 				computes this number from your own authorized slots and scan dollars. See it first, and
 				walk into the reset with the answer already in hand.
 			</p>
@@ -172,7 +172,7 @@
 				<p>
 					Each over-shelved cell is a fix-or-kill question at the SKU level. The prepared answer
 					lives in <a href="https://lailarallc.com/work/sku-portfolio-audit" target="_blank" rel="noopener">SKU
-					Rationalization</a> — which items in that door earn the space, and which to cut.
+					Rationalization</a>: which items in that door earn the space, and which to cut.
 				</p>
 			</aside>
 		</div>
@@ -227,7 +227,7 @@
 		<p class="eyebrow">The index · shelf vs. sales</p>
 		<h2 class="ll-section-title index-verdict">
 			Your shelf tracks your sales in {inBand.length} of {cells.length} cells. The other
-			{under.length + over.length} miss — and they miss with a pattern.
+			{under.length + over.length} miss, and they miss with a pattern.
 		</h2>
 
 		<div class="kpis">
@@ -237,7 +237,7 @@
 			</div>
 			<div class="kpi kpi-inband">
 				<span class="kpi-n">{inBand.length}</span>
-				<span class="kpi-l">in band<br />0.7–1.3, proportional</span>
+				<span class="kpi-l">in band<br />0.7-1.3, proportional</span>
 			</div>
 			<div class="kpi kpi-over">
 				<span class="kpi-n">{over.length}</span>
@@ -246,9 +246,9 @@
 		</div>
 
 		<p class="index-lede">
-			The club retailer is under-shelved in every region — club-normal, not an expansion order. The
+			The club retailer is under-shelved in every region: club-normal, not an expansion order. The
 			over-covered cells (national mass retailer, regional natural grocer, Regional Group) are where the tool
-			computes an index above the band's 1.3 ceiling. Below: all {cells.length} retailer–region cells, ranked by index.
+			computes an index above the band's 1.3 ceiling. Below: all {cells.length} retailer-region cells, ranked by index.
 		</p>
 
 		<!-- Distribution strip -->
@@ -283,8 +283,8 @@
 			</div>
 			<p class="footnote">
 				Index = share of authorized slots ÷ share of scan dollars. "Slots" counts authorized
-				items per door — an honest proxy for facings, which small brands don't track. The
-				0.7–1.3 band is shelf proportional to sales. n = {cells.length} retailer–region cells,
+				items per door, an honest proxy for facings, which small brands don't track. The
+				0.7-1.3 band is shelf proportional to sales. n = {cells.length} retailer-region cells,
 				CY2025.
 			</p>
 		</figure>
@@ -329,11 +329,11 @@
 	<section id="heatmap" class="block">
 		<p class="eyebrow">Which door first</p>
 		<h2 class="ll-section-title heatmap-title">
-			The {retailerLabel(hero.retailer, false)}'s {hero.region} region is the first door to defend — {usdBig(hero.gap_dollars)}
+			The {retailerLabel(hero.retailer, false)}'s {hero.region} region is the first door to defend: {usdBig(hero.gap_dollars)}
 			of shelf ahead of its sales.
 		</h2>
 		<p class="index-lede">
-			Every retailer–region cell, colored by the scan-revenue gap. Berry runs over-shelved: the
+			Every retailer-region cell, colored by the scan-revenue gap. Berry runs over-shelved: the
 			tool's defensive-intel number, and the one to walk in with. Teal runs under-shelved
 			(all club). Grey is proportional. Filter to a channel to isolate the clean grocery story.
 		</p>
@@ -390,11 +390,11 @@
 
 		<p class="footnote">
 			Color = signed scan-revenue gap (CY2025); darker = larger. −$ over-shelved (over the {m.band_upper}
-			band), +$ under-shelved (under {m.band_lower}). n = {cells.length} retailer–region cells.
+			band), +$ under-shelved (under {m.band_lower}). n = {cells.length} retailer-region cells.
 		</p>
 		{#if channel === 'all' || channel === 'club'}
 			<p class="footnote heat-club-note">
-				The club retailer reads under-shelved in every region — club-normal, not an expansion order.
+				The club retailer reads under-shelved in every region: club-normal, not an expansion order.
 				In the map for channel awareness, out of the defensive headline.
 			</p>
 		{/if}
@@ -403,7 +403,7 @@
 			<span class="crosslink-label">Pair with</span>
 			<p>
 				The map names the door. Which items inside it earn their slots is the companion
-				question — Spin Rate's hidden-gem quadrant answers it, one banner at a time.
+				question. Spin Rate's hidden-gem quadrant answers it, one banner at a time.
 			</p>
 		</aside>
 	</section>
@@ -415,20 +415,20 @@
 			What category data would add: true category Fair Share.
 		</h2>
 		<p class="index-lede">
-			This demo measured your shelf against your own sales — a within-footprint index, on the
+			This demo measured your shelf against your own sales: a within-footprint index, on the
 			doors you already stock. It is honest, and it is blind to the rest of the category: it
 			cannot see a competitor outselling you on the same shelf, or a banner where the category
 			runs twice the size your own sales imply. Category data closes that gap.
 		</p>
 		<p class="index-lede">
 			With a syndicated category extract, the tool's client mode computes <strong>true category Fair
-			Share</strong> — your share of the category's authorized slots ÷ your share of the
+			Share</strong>: your share of the category's authorized slots ÷ your share of the
 			category's sales, per retailer and region. Not "is your shelf proportional to your sales,"
 			but "is it proportional to the category's": one number for every
 			door.
 		</p>
 
-		<h3 class="roadmap-sub">The extracts it accepts — IRI, Circana, or SPINS</h3>
+		<h3 class="roadmap-sub">The extracts it accepts: IRI, Circana, or SPINS</h3>
 		<div class="extract-cards">
 			<div class="extract-card">
 				<span class="ec-n">1</span>
@@ -443,7 +443,7 @@
 				<p class="ec-h">Distribution</p>
 				<p class="ec-b">
 					%ACV and TDP for the category and for your items, by retailer. The category's slot
-					count — the shelf the category commands, not just the shelf you hold.
+					count: the shelf the category commands, not just the shelf you hold.
 				</p>
 			</div>
 			<div class="extract-card">
@@ -457,8 +457,8 @@
 		</div>
 		<p class="footnote">
 			Three extracts, one grain: retailer × region. Client mode maps them to the doors in this
-			demo and recomputes every index against the full category. No category data is loaded here —
-			this panel describes the inputs; it does not compute on them.
+			demo and recomputes every index against the full category. No category data is loaded here.
+			This panel describes the inputs; it does not compute on them.
 		</p>
 	</section>
 </div>
