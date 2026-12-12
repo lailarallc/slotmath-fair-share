@@ -17,7 +17,7 @@ permissions:
 jobs:
   live-375:
     name: live-375
-    uses: lailarallc/reusable-workflows/.github/workflows/live-375.yml@e8f8a19748abda35acbb3532cea4880cab264945
+    uses: lailarallc/reusable-workflows/.github/workflows/live-375.yml@664036fb535c054ebb35cb276d9b3dcbff9d964d
     with:
       serve_kind: ${{ github.event_name == 'push' && 'url' || 'static' }}
       base_url: https://slotmath.lailarallc.com
@@ -25,3 +25,4 @@ jobs:
       build_cmd: npm ci && npm run build
       serve_dir: build
       node_version: "22"
+      min_text_len: 100000
