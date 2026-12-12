@@ -19,6 +19,12 @@
 
 	let showClub = $state(false);
 
+	// Column headers. The thead prints these, and on phones each stacked cell labels
+	// itself with the same text via data-label (DS Tables > Mobile, 2026-12-09).
+	const OVER_COLS = ['Retailer · region', 'Index', 'Scan revenue over-covered'];
+	const UNDER_COLS = ['Retailer · region', 'Index', 'Scan revenue under-shelved'];
+	const INDEX_COLS = ['Retailer · region', 'Slots / sales', 'Index', 'Gap ($)'];
+
 	const usd0 = (n) => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
 	const usdBig = (n) => {
 		const a = Math.abs(n);
@@ -126,24 +132,24 @@
 				Six conventional-grocery and mass cells, ranked by the scan revenue over-covered.
 			</p>
 			<div class="table-scroll">
-				<table class="dollar-table" aria-label="Over-shelved cells by scan revenue over-covered">
-					<thead>
-						<tr>
-							<th scope="col">Retailer · region</th>
-							<th scope="col" class="num">Index</th>
-							<th scope="col" class="num wide">Scan revenue over-covered</th>
+				<table class="dollar-table" role="table" aria-label="Over-shelved cells by scan revenue over-covered">
+					<thead role="rowgroup">
+						<tr role="row">
+							<th scope="col" role="columnheader">{OVER_COLS[0]}</th>
+							<th scope="col" role="columnheader" class="num">{OVER_COLS[1]}</th>
+							<th scope="col" role="columnheader" class="num wide">{OVER_COLS[2]}</th>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody role="rowgroup">
 						{#each over as c (c.retailer + c.region)}
-							<tr>
-								<td>
+							<tr role="row">
+								<td role="cell">
 									<span class="rr">{retailerLabel(c.retailer)}</span>
 									<span class="region">· {c.region}</span>
 									<span class="chip chip-{c.retail_channel}">{c.retail_channel}</span>
 								</td>
-								<td class="num">{idx(c.index)}</td>
-								<td class="num bar-cell">
+								<td role="cell" class="num" data-label={OVER_COLS[1]}>{idx(c.index)}</td>
+								<td role="cell" class="num bar-cell" data-label={OVER_COLS[2]}>
 									<span class="bar-num">{usd0(c.gap_dollars)}</span>
 									<span class="bar-track">
 										<span class="bar-fill over" style="width:{(Math.abs(c.gap_dollars) / maxOver) * 100}%"></span>
@@ -152,11 +158,11 @@
 							</tr>
 						{/each}
 					</tbody>
-					<tfoot>
-						<tr>
-							<td>Total over-covered</td>
-							<td class="num"></td>
-							<td class="num">{usd0(overTotal)}</td>
+					<tfoot role="rowgroup">
+						<tr role="row">
+							<td role="cell">Total over-covered</td>
+							<td role="cell" class="num"></td>
+							<td role="cell" class="num" data-label={OVER_COLS[2]}>{usd0(overTotal)}</td>
 						</tr>
 					</tfoot>
 				</table>
@@ -189,24 +195,24 @@
 						slot-expansion case. Shown for completeness, kept out of the headline on purpose.
 					</p>
 					<div class="table-scroll">
-						<table class="dollar-table" aria-label="Club retailer under-shelved cells">
-							<thead>
-								<tr>
-									<th scope="col">Retailer · region</th>
-									<th scope="col" class="num">Index</th>
-									<th scope="col" class="num wide">Scan revenue under-shelved</th>
+						<table class="dollar-table" role="table" aria-label="Club retailer under-shelved cells">
+							<thead role="rowgroup">
+								<tr role="row">
+									<th scope="col" role="columnheader">{UNDER_COLS[0]}</th>
+									<th scope="col" role="columnheader" class="num">{UNDER_COLS[1]}</th>
+									<th scope="col" role="columnheader" class="num wide">{UNDER_COLS[2]}</th>
 								</tr>
 							</thead>
-							<tbody>
+							<tbody role="rowgroup">
 								{#each under as c (c.retailer + c.region)}
-									<tr>
-										<td>
+									<tr role="row">
+										<td role="cell">
 											<span class="rr">{retailerLabel(c.retailer)}</span>
 											<span class="region">· {c.region}</span>
 											<span class="chip chip-club">club</span>
 										</td>
-										<td class="num">{idx(c.index)}</td>
-										<td class="num bar-cell">
+										<td role="cell" class="num" data-label={UNDER_COLS[1]}>{idx(c.index)}</td>
+										<td role="cell" class="num bar-cell" data-label={UNDER_COLS[2]}>
 											<span class="bar-num">{usd0(c.gap_dollars)}</span>
 											<span class="bar-track">
 												<span class="bar-fill under" style="width:{(Math.abs(c.gap_dollars) / maxUnder) * 100}%"></span>
@@ -291,29 +297,29 @@
 
 		<!-- 30-cell table -->
 		<div class="table-scroll">
-			<table class="dollar-table index-table" aria-label="All 30 cells ranked by index">
-				<thead>
-					<tr>
-						<th scope="col">Retailer · region</th>
-						<th scope="col" class="num col-footprint">Slots / sales</th>
-						<th scope="col" class="num">Index</th>
-						<th scope="col" class="num">Gap ($)</th>
+			<table class="dollar-table index-table" role="table" aria-label="All 30 cells ranked by index">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader">{INDEX_COLS[0]}</th>
+						<th scope="col" role="columnheader" class="num col-footprint">{INDEX_COLS[1]}</th>
+						<th scope="col" role="columnheader" class="num">{INDEX_COLS[2]}</th>
+						<th scope="col" role="columnheader" class="num">{INDEX_COLS[3]}</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody role="rowgroup">
 					{#each allByIndex as c (c.retailer + c.region)}
-						<tr class={vClass(c.verdict)}>
-							<td>
+						<tr role="row" class={vClass(c.verdict)}>
+							<td role="cell">
 								<span class="rr">{retailerLabel(c.retailer)}</span>
 								<span class="region">· {c.region}</span>
 								<span class="chip chip-{c.retail_channel}">{c.retail_channel}</span>
 							</td>
-							<td class="num col-footprint footprint">{pct1(c.slot_share)} / {pct1(c.dollar_share)}</td>
-							<td class="num idx-cell {vClass(c.verdict)}">
+							<td role="cell" class="num col-footprint footprint" data-label={INDEX_COLS[1]}>{pct1(c.slot_share)} / {pct1(c.dollar_share)}</td>
+							<td role="cell" class="num idx-cell {vClass(c.verdict)}" data-label={INDEX_COLS[2]}>
 								{idx(c.index)}
 								{#if nearEdge(c.index)}<span class="at-line">at the line</span>{/if}
 							</td>
-							<td class="num gap-cell {vClass(c.verdict)}">{gapSigned(c.gap_dollars)}</td>
+							<td role="cell" class="num gap-cell {vClass(c.verdict)}" data-label={INDEX_COLS[3]}>{gapSigned(c.gap_dollars)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -349,31 +355,31 @@
 		</div>
 
 		<div class="table-scroll">
-			<table class="heat-table" aria-label="Scan-revenue gap by banner and region">
-				<thead>
-					<tr>
-						<th scope="col" class="corner">Banner</th>
+			<table class="heat-table" role="table" aria-label="Scan-revenue gap by banner and region">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th scope="col" role="columnheader" class="corner">Banner</th>
 						{#each REGIONS as r (r)}
-							<th scope="col" class="reg-h" title={r}>{REGION_ABBR[r]}</th>
+							<th scope="col" role="columnheader" class="reg-h" title={r}>{REGION_ABBR[r]}</th>
 						{/each}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody role="rowgroup">
 					{#each visibleBanners as b (b)}
-						<tr>
-							<th scope="row" class="ban-h">
+						<tr role="row">
+							<th scope="row" role="rowheader" class="ban-h">
 								<span class="rr">{retailerLabel(b)}</span>
 								<span class="chip chip-{channelOf[b]}">{channelOf[b]}</span>
 							</th>
 							{#each REGIONS as r (r)}
 								{@const c = cellAt(b, r)}
 								{#if c}
-									<td class="heat {heatClass(c)}"
+									<td role="cell" class="heat {heatClass(c)}" data-label={r}
 										title="{retailerLabel(b)} · {r}: index {idx(c.index)}, {gapSigned(c.gap_dollars)} ({c.verdict})">
 										{usdCell(c.gap_dollars)}
 									</td>
 								{:else}
-									<td class="heat inband">n/a</td>
+									<td role="cell" class="heat inband" data-label={r}>n/a</td>
 								{/if}
 							{/each}
 						</tr>
@@ -864,5 +870,61 @@
 		.heat-table .reg-h { font-size: 11px; }
 		.seg { padding: 8px 12px; font-size: 13px; }
 		.chart-title { font-size: 18px; }
+
+		/* Tables stack as labeled blocks; nothing scrolls sideways
+		   (DS Tables > Mobile, owner ruling 2026-12-09). */
+		.table-scroll { overflow-x: visible; }
+		.dollar-table, .heat-table { min-width: 0; }
+		.dollar-table, .dollar-table tbody, .dollar-table tfoot, .dollar-table tr, .dollar-table td,
+		.heat-table, .heat-table tbody, .heat-table tr, .heat-table th, .heat-table td {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+		}
+		.dollar-table thead, .heat-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		.dollar-table tbody tr, .heat-table tbody tr {
+			padding: 8px 0;
+			border-bottom: 1px solid var(--ll-london-90);
+		}
+		.dollar-table td { border: none; padding: 4px 12px; }
+		.dollar-table .wide, .bar-cell { min-width: 0; }
+		.dollar-table td[data-label], .heat-table td[data-label] {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			flex-wrap: wrap;
+			gap: 0 12px;
+			text-align: right;
+			overflow-wrap: anywhere;
+		}
+		.dollar-table td[data-label]::before, .heat-table td[data-label]::before {
+			content: attr(data-label);
+			flex: 0 0 auto;
+			text-align: left;
+			font-family: var(--ll-sans);
+			font-size: 13px;
+			font-weight: 600;
+			color: var(--ll-london-35);
+		}
+		.dollar-table td:empty { display: none; }
+		.bar-cell .bar-track, .idx-cell .at-line { flex: 0 0 100%; }
+		.dollar-table tfoot tr {
+			background: var(--ll-london-95);
+			border-top: 2px solid var(--ll-london-85);
+			padding: 8px 0;
+		}
+		.dollar-table tfoot td { border-top: none; }
+		/* Heatmap: one block per banner, one shaded tile per region. The label takes the
+		   tile's own text color, so it keeps the contrast the ramp was built for. */
+		.heat-table .ban-h { padding: 0 12px 4px; }
+		.heat-table td.heat { font-size: 13px; padding: 8px 12px; margin-top: 2px; }
+		.heat-table td.heat::before { color: inherit; }
 	}
 </style>
