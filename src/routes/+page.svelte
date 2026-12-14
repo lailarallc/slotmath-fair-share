@@ -507,7 +507,7 @@
 		letter-spacing: 0.08em;
 		font-size: 13px;
 		font-weight: 600;
-		color: var(--ll-red-42);
+		color: var(--ll-hk-25);
 		margin: 0 0 12px;
 	}
 	.hero-number { color: var(--ll-london-5); margin: 0; }
