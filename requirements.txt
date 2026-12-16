@@ -1,0 +1,7 @@
+# Python side only: the local precompute (analysis/) and its tests. The site itself
+# is Node (package.json); CI never installs these. Lower bounds are the versions
+# the tests last passed on (2026-12-16).
+pandas>=2.3
+psycopg2-binary>=2.9
+python-dotenv>=1.2
+pytest>=8.4

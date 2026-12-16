@@ -56,7 +56,8 @@ npm run check     # data invariant gate (what CI runs first)
 npm run build     # static site into build/
 ```
 
-Tests for the Python precompute (no database needed): `python -m pytest tests`.
+Tests for the Python precompute (no database needed): `pip install -r requirements.txt`,
+then `python -m pytest tests`.
 Refreshing `data/slotmath.json` reads the production SSOT through a `flyctl proxy`
 tunnel and is deliberately guarded (`analysis/prod_guard.py`); see
 `analysis/precompute.py` and DECISIONS.md before running it.
