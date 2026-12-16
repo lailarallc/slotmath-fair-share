@@ -9,6 +9,36 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-16 — /improve batch pass (agent, wave 3)
+
+**Branch:** `claude/improve-2026-12-16` (local commits only, not pushed)
+**Worktree:** `C:\Users\mssha\projects\active\slotmath-fair-share-improve-2026-12-16`
+
+**Did:** Fixed the readiness-gate `--as-of` TypeError (argparse parses a date; 3 new tests).
+The CI invariant now recomputes every cell's shares, index and gap (77 → 197 checks; a mutated
+index fails it). Page counts and band bounds come from the data; built index.html is
+byte-identical. Added README.md (Lailara template) and requirements.txt. ce-code-review:
+6 reviewers, 0 actionable findings, 1 P3 advisory kept. gitleaks: history and tree clean.
+
+**State:** Invariant 197 pass, build passes, engagement guard passes, retailer-label check
+clean, pytest 4 passed. Nothing deployed. Since the last entry, PR #1 and the dash, footer,
+mobile-tables, live-375 and teal-eyebrow changes all landed on main (#2–#6).
+
+**Needs you:**
+1. Merge `claude/improve-2026-12-16` (main deploys on push, so the merge is a deploy; the
+   built page is unchanged).
+2. cta_click_rate review vs the pre-registered threshold was due ~2026-10-22; needs the
+   GoatCounter dashboard.
+3. Two checkouts of this remote exist (`active/` on branch `labels-teal-2026-12-14`,
+   `published/` on main, 7 behind). Pick one; HANDOFF 2026-09-02 says `published/`.
+4. Delete the unreferenced `static/og-card.png`? (Recommend yes.)
+5. Add `pytest` and the retailer-label check to CI? (Recommend yes, as a separate job that
+   does not gate deploy.)
+
+**Next:** Owner rulings above; next review 2027-01-13.
+
+---
+
 ## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
 
 **Started from:** Prompt B, job 2: sentences said what a category manager or buyer computes.

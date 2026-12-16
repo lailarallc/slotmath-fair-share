@@ -228,6 +228,47 @@ Each entry:
 
 ## Data & Schema
 
+### 2026-12-16 — Per-cell invariant uses a 1e-12 relative bound; sums stay exact (/improve, agent call)
+- **Decision:** `scripts/check-invariants.mjs` recomputes, for every cell, `slot_share`
+  (slots ÷ total_slots), `dollar_share` (dollars ÷ total_dollars), `index`
+  (slot_share ÷ dollar_share) and `gap_dollars` ((dollar_share − slot_share) × total_dollars),
+  and fails if any stored value differs by more than 1e-12 relative. Σslots, Σdollars and the
+  canon totals stay exact; Σgap keeps its 1e-6 bound.
+- **Why:** The gate checked totals and verdicts but not per-cell arithmetic, so a hand-edited
+  index or gap could ship with consistent sums (audit 2026-09-23). All 30 cells match to the
+  bit today. 1e-12 is machine precision, not a business tolerance, so it does not loosen the
+  2026-08-26 "exact, never toleranced" rule; it keeps a 1-ulp difference between Python and
+  Node from failing a correct refresh. It fails closed: data with sub-cent dollars would fail
+  the gate and need a deliberate edit here.
+- **Scope:** `scripts/check-invariants.mjs`, all four per-cell fields.
+- **Do not:** widen the bound past float noise to make a refresh pass. A refresh that fails it
+  means precompute and the invariant disagree on one of the four formulas; fix the formula.
+
+### 2026-12-16 — Page counts and band bounds read from the data (/improve, agent call)
+- **Decision:** In `src/routes/+page.svelte`, every count and band bound in prose and
+  aria-labels comes from `cells`/`metadata`: the hero "six" (over.length), the Dollarizer
+  subhead "Six" (over.length), the KPI band label, the "1.3 ceiling" sentence, the strip
+  aria-label (under/inBand/over counts and both bounds), the strip axis labels 0.7 and 1.3, the
+  footnote band, and the index-table aria-label (cells.length). Counts under ten are spelled out.
+- **Why:** None of these were pinned by the invariant, so a data refresh would ship stale copy
+  (audit 2026-09-23). Rendered index.html is byte-identical to the pre-change build.
+- **Scope:** the surfaces listed above. **Not covered, still hand-written and data-dependent:**
+  "all at the club retailer" and "grocery & mass" KPI labels and "under-shelved in every region"
+  (held by the invariant's club/non-club rule, not by data binding); the over-covered retailer
+  list in the Index lede; plural nouns after a count ("one ... cells" would read wrong if a
+  refresh left one cell); the README's figures (30 cells, totals, band); the 0.3/1.9 axis ends
+  and the 50 SKUs / 640 doors credit (canon, not in the JSON). Re-read these on any refresh.
+- **Do not:** add a hardcoded count or band value to any of the listed surfaces.
+
+### 2026-12-16 — /improve safe defaults (agent calls for owner review)
+- **Decision:** Kept `static/og-card.png` (unreferenced since og:image moved to the shared
+  generator), kept the hardcoded `SSOT_DIR` path in `analysis/readiness_gate.py`, and did not
+  touch the deployed site, the cta_click_rate review or the vendored `analysis/prod_guard.py`
+  (identical to fleet-ops' master copy) or `static/lailara/lailara-frame.css` (v1.5.1).
+- **Why:** Deleting a deployed asset and changing the precompute path are low-value and better
+  done with the owner; the rest is owner-class or source-repo-owned.
+- **Scope:** /improve 2026-12-16.
+
 ### 2026-08-25 — Denominator = within-footprint (path 1); category fair share is client-mode/roadmap
 - **Why:** True category fair share needs all-brand category sales; the SSOT is one
   brand's data. Path 1 ships the honest within-footprint claim now and accepts a
