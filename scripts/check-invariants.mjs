@@ -47,6 +47,21 @@ ok(sumDollars === m.total_dollars, `Σdollars ${sumDollars} != total_dollars ${m
 const sumGap = cells.reduce((a, c) => a + c.gap_dollars, 0);
 ok(Math.abs(sumGap) < 1e-6, `Σgap ${sumGap} is not ~0`);
 
+// per-cell arithmetic: shares, index and gap must follow from slots/dollars and the
+// totals, exactly as analysis/precompute.py derives them. Without this a hand-edited
+// index or gap could ship with consistent sums. The bound is relative float noise
+// (1e-12), not a business tolerance; today every cell matches to the bit.
+const near = (a, b) => Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b));
+for (const c of cells) {
+  const at = `${c.retailer}/${c.region}`;
+  const ss = c.slots / m.total_slots;
+  const ds = c.dollars / m.total_dollars;
+  ok(near(c.slot_share, ss), `${at}: slot_share ${c.slot_share} != slots/total ${ss}`);
+  ok(near(c.dollar_share, ds), `${at}: dollar_share ${c.dollar_share} != dollars/total ${ds}`);
+  ok(ds > 0 && near(c.index, ss / ds), `${at}: index ${c.index} != slot_share/dollar_share ${ss / ds}`);
+  ok(near(c.gap_dollars, (ds - ss) * m.total_dollars), `${at}: gap_dollars ${c.gap_dollars} != (dollar_share - slot_share) * total`);
+}
+
 // channel tagging + the honesty invariant (why club must be flagged, not headlined)
 const CHANNELS = new Set(["club", "mass", "grocery"]);
 for (const c of cells) ok(CHANNELS.has(c.retail_channel), `${c.retailer}/${c.region}: bad retail_channel ${c.retail_channel}`);

@@ -20,7 +20,44 @@ flat, the build does not proceed as-is.
 
 ---
 
-## Goal (current arc)
+## Current arc: Improvement pass (2026-12-16)
+
+**Goal:** Improvement pass: fix the readiness-gate `--as-of` crash, make the data
+invariant check per-cell arithmetic, take hardcoded counts out of page copy, add a README
+and declare the Python dependencies.
+
+**Why this arc, why now:** /improve batch 2026-12-16 (due 2026-12-22 from the 2026-09-23
+audit). No owner interview (batch run); the 2026-09-23 audit's open items stand in for owner
+concerns. Audit today: 0 critical, 5 important, 3 nice-to-have; the
+September items were all still open.
+
+**Tasks:**
+- [x] `--as-of` parsed to a date (was TypeError after connecting) + tests
+- [x] Invariant recomputes slot_share, dollar_share, index, gap_dollars per cell
+- [x] Page counts and band bounds derived from the data (output byte-identical)
+- [x] README.md per the Lailara template
+- [x] requirements.txt for the Python precompute and tests
+- [x] PLAN/HANDOFF/DECISIONS/FAILURES updated
+
+**Out of scope (with reason):**
+- cta_click_rate review vs the pre-registered threshold: needs the GoatCounter dashboard
+  (owner login). Under Needs you.
+- Dead `static/og-card.png`: deleting a deployed asset, low value; owner call.
+- Hardcoded `SSOT_DIR` in `analysis/readiness_gate.py`: only matters on a precompute
+  re-run, which needs the owner's flyctl login anyway.
+- Remaining hand-written data-dependent prose (listed in DECISIONS 2026-12-16): copy
+  rewording is the owner's.
+- CI runs no Python tests and no retailer-label check: adding CI jobs changes the deploy
+  workflow; owner call.
+
+**Definition of done:** `node scripts/check-invariants.mjs` passes with 197 invariants and
+fails on a mutated index; `python -m pytest tests` passes (4 tests); `npm run build` output
+index.html matches the baseline; README exists with the template sections; all on branch
+`claude/improve-2026-12-16`, local commits only.
+
+---
+
+## Goal (data-readiness arc, complete 2026-08-25)
 
 Data-readiness gate: run the pre-registered index notebook against the **real SSOT**
 and decide go / no-go before any tool code. Office-hours verdict is 🟡 yellow — this
@@ -319,3 +356,15 @@ check again.
 - **Top concerns:** Public repo has no README (visitors from the profile README land on a bare file list). Page copy and aria-labels hardcode cell counts ("six" over-shelved cells, 5/19/6 split, "All 30", 0.7/1.3 axis text) that the CI invariant does not pin, so a data refresh would ship stale prose silently. PLAN.md top still reads the data-readiness gate as the current arc; the pre-registered cta_click_rate review falls due ~2026-10-22 (8 weeks post-launch) with nothing scheduled; Python deps (pandas, psycopg2, python-dotenv) undeclared and SSOT path hardcoded. Nice: dead static/og-card.png (og:image now uses shared generator), readiness_gate.py --as-of passes a str into date math (TypeError), invariant does not recompute per-cell shares/index/gap (all 30 verified consistent by hand today). Build passes; 77 invariants hold; no secrets in tracked files. Manual security/code/data pass replaced the automated reviews.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch 2026-12-16, wave 3)
+- **What was reviewed:** code, tests, CI workflows, workflow files, dependencies, git history
+  (gitleaks), README, data invariant; ce-code-review (6 reviewers) plus a manual security and
+  data pass
+- **What was fixed:** readiness_gate `--as-of` TypeError (+3 tests); per-cell arithmetic in
+  the invariant (77 → 197 checks); page counts/band bounds from data; README.md;
+  requirements.txt
+- **Deferred:** cta_click_rate review (owner login); dead og-card.png; SSOT_DIR path;
+  remaining hand-written data-dependent prose; Python tests and label check not in CI
+- **Next review:** 2027-01-13

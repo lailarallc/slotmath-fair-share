@@ -27,7 +27,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from datetime import timedelta
+from datetime import date, timedelta
 
 SSOT_DIR = r"C:\Users\mssha\projects\active datasources\cinderhaven-data-platform"
 BAND_LO, BAND_HI = 0.7, 1.3
@@ -99,7 +99,7 @@ GROUP BY 1, 2
 """
 
 
-def run(weeks: int, as_of: str | None, gap_threshold: float, save_csv: bool):
+def run(weeks: int, as_of: date | None, gap_threshold: float, save_csv: bool):
     import pandas as pd
 
     cfg = load_env()
@@ -213,7 +213,10 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--weeks", type=int, default=52, help="trailing scan window (default 52)")
-    p.add_argument("--as-of", default=None, help="window end YYYY-MM-DD (default: max scan week)")
+    # type=date.fromisoformat: run() does date math on as_of (wend - timedelta), so a
+    # raw string raised TypeError after the DB connection opened. Parse up front.
+    p.add_argument("--as-of", type=date.fromisoformat, default=None,
+                   help="window end YYYY-MM-DD (default: max scan week)")
     p.add_argument("--gap-threshold", type=float, default=50_000,
                    help="min |scan-revenue gap| to call the spread buyer-worthy (default 50000)")
     p.add_argument("--no-csv", action="store_true", help="don't write the per-cell CSV")

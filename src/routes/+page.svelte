@@ -16,6 +16,11 @@
 	const maxOver = Math.abs(over[0].gap_dollars);
 	const maxUnder = Math.abs(under[0].gap_dollars);
 	const allByIndex = [...cells].sort((a, b) => a.index - b.index); // ascending: under → over
+	// Counts in prose come from the data, spelled out below ten (house style), so a data
+	// refresh cannot ship a stale "six" (audit 2026-09-23, fixed 2026-12-16).
+	const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+	const numWord = (n) => WORDS[n] ?? String(n);
+	const capWord = (n) => numWord(n).charAt(0).toUpperCase() + numWord(n).slice(1);
 
 	let showClub = $state(false);
 
@@ -118,7 +123,7 @@
 				{hero.region} region.
 			</h1>
 			<p class="hero-lede">
-				At six retailer-region cells, your authorized shelf runs ahead of your scan sales.
+				At {numWord(over.length)} retailer-region cells, your authorized shelf runs ahead of your scan sales.
 				The {retailerLabel(hero.retailer, false)}'s {hero.region} region leads: {pct1(hero.slot_share)} of your slots on
 				{pct1(hero.dollar_share)} of your dollars, an index of {idx(hero.index)}. The tool
 				computes this number from your own authorized slots and scan dollars. See it first, and
@@ -129,7 +134,7 @@
 		<div class="block">
 			<h2 class="ll-section-title">Where the shelf runs ahead of the sales</h2>
 			<p class="subhead">
-				Six conventional-grocery and mass cells, ranked by the scan revenue over-covered.
+				{capWord(over.length)} conventional-grocery and mass cells, ranked by the scan revenue over-covered.
 			</p>
 			<div class="table-scroll">
 				<table class="dollar-table" role="table" aria-label="Over-shelved cells by scan revenue over-covered">
@@ -243,7 +248,7 @@
 			</div>
 			<div class="kpi kpi-inband">
 				<span class="kpi-n">{inBand.length}</span>
-				<span class="kpi-l">in band<br />0.7-1.3, proportional</span>
+				<span class="kpi-l">in band<br />{m.band_lower}-{m.band_upper}, proportional</span>
 			</div>
 			<div class="kpi kpi-over">
 				<span class="kpi-n">{over.length}</span>
@@ -254,7 +259,7 @@
 		<p class="index-lede">
 			The club retailer is under-shelved in every region: club-normal, not an expansion order. The
 			over-covered cells (national mass retailer, regional natural grocer, Regional Group) are where the tool
-			computes an index above the band's 1.3 ceiling. Below: all {cells.length} retailer-region cells, ranked by index.
+			computes an index above the band's {m.band_upper} ceiling. Below: all {cells.length} retailer-region cells, ranked by index.
 		</p>
 
 		<!-- Distribution strip -->
@@ -262,7 +267,7 @@
 			<figcaption class="chart-title">Where every cell falls</figcaption>
 			<div class="strip-wrap">
 				<svg viewBox="0 0 {CW} 108" class="strip-svg" role="img"
-					aria-label="Index distribution: 5 club cells below the 0.7 band, 19 in band, 6 above 1.3">
+					aria-label="Index distribution: {under.length} club cells below the {m.band_lower} band, {inBand.length} in band, {over.length} above {m.band_upper}">
 					<!-- band -->
 					<rect x={xScale(m.band_lower)} y="26" width={xScale(m.band_upper) - xScale(m.band_lower)}
 						height="46" fill="var(--ll-london-95)" stroke="var(--ll-london-85)" stroke-width="1" />
@@ -275,9 +280,9 @@
 							stroke={stripColor[c.verdict]} stroke-width="2.5" opacity="0.85" />
 					{/each}
 					<!-- axis labels -->
-					<text x={xScale(m.band_lower)} y="90" text-anchor="middle" class="strip-lab">0.7</text>
+					<text x={xScale(m.band_lower)} y="90" text-anchor="middle" class="strip-lab">{m.band_lower}</text>
 					<text x={xScale(1)} y="90" text-anchor="middle" class="strip-lab">1.0</text>
-					<text x={xScale(m.band_upper)} y="90" text-anchor="middle" class="strip-lab">1.3</text>
+					<text x={xScale(m.band_upper)} y="90" text-anchor="middle" class="strip-lab">{m.band_upper}</text>
 					<text x={xScale(AXIS_MIN)} y="90" text-anchor="start" class="strip-lab strip-lab-mute">0.3</text>
 					<text x={xScale(AXIS_MAX)} y="90" text-anchor="end" class="strip-lab strip-lab-mute">1.9</text>
 				</svg>
@@ -290,14 +295,14 @@
 			<p class="footnote">
 				Index = share of authorized slots ÷ share of scan dollars. "Slots" counts authorized
 				items per door, an honest proxy for facings, which small brands don't track. The
-				0.7-1.3 band is shelf proportional to sales. n = {cells.length} retailer-region cells,
+				{m.band_lower}-{m.band_upper} band is shelf proportional to sales. n = {cells.length} retailer-region cells,
 				CY2025.
 			</p>
 		</figure>
 
 		<!-- 30-cell table -->
 		<div class="table-scroll">
-			<table class="dollar-table index-table" role="table" aria-label="All 30 cells ranked by index">
+			<table class="dollar-table index-table" role="table" aria-label="All {cells.length} cells ranked by index">
 				<thead role="rowgroup">
 					<tr role="row">
 						<th scope="col" role="columnheader">{INDEX_COLS[0]}</th>
