@@ -29,17 +29,17 @@ import os
 import sys
 from datetime import date, timedelta
 
-SSOT_DIR = r"C:\Users\mssha\projects\active datasources\cinderhaven-data-platform"
+REPO_ENV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 BAND_LO, BAND_HI = 0.7, 1.3
 
 
 def load_env() -> dict:
-    """Load POSTGRES_* from the SSOT .env without echoing any value."""
+    """Load POSTGRES_* from this repo's gitignored .env without echoing any value."""
     try:
         from dotenv import dotenv_values
     except ImportError:
         sys.exit("python-dotenv not installed. `pip install python-dotenv`.")
-    env_path = os.path.join(SSOT_DIR, ".env")
+    env_path = REPO_ENV
     if not os.path.exists(env_path):
         sys.exit(f"No .env at {env_path}")
     vals = dotenv_values(env_path)
