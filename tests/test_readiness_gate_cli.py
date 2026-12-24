@@ -40,3 +40,20 @@ def test_bad_as_of_fails_before_any_connection(monkeypatch):
     monkeypatch.setattr(readiness_gate, "connect", lambda cfg: pytest.fail("connected"))
     with pytest.raises(SystemExit):
         _main_args(monkeypatch, ["--as-of", "12/27/2025"])
+
+
+def test_user_comes_from_the_env_file(monkeypatch, tmp_path):
+    pytest.importorskip("dotenv")
+    env = tmp_path / ".env"
+    env.write_text("POSTGRES_USER=some_reader\nPOSTGRES_PASSWORD=unused\n")
+    monkeypatch.setattr(readiness_gate, "REPO_ENV", str(env))
+    assert readiness_gate.load_env()["user"] == "some_reader"
+
+
+def test_no_user_in_the_env_file_stops(monkeypatch, tmp_path):
+    pytest.importorskip("dotenv")
+    env = tmp_path / ".env"
+    env.write_text("POSTGRES_PASSWORD=unused\n")
+    monkeypatch.setattr(readiness_gate, "REPO_ENV", str(env))
+    with pytest.raises(SystemExit, match="POSTGRES_USER"):
+        readiness_gate.load_env()
