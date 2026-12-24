@@ -65,8 +65,11 @@ FAILURES.md as relevant.
 
 ## Voice and standards
 
-- Lailara / Cinderhaven series voice: Economist style — sober, declarative,
-  data-forward. Honest-both-ways framing is the product; never soften the
+- Voice v3: read lailara-blog-engine\docs\voice-guide.md and its
+  specimens before writing any copy a visitor can see. A working
+  consultant showing a peer her work and inviting them to check it.
+  Clear, direct, warm. Never sarcastic, never stuffy.
+  Honest-both-ways framing is the product; never soften the
   over-shelved case.
 - Charts must be readable by a buyer in a meeting, not a data scientist.
   30-second rule on the Index view: one banner line, one chart, one table.
