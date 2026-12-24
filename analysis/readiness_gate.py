@@ -43,13 +43,15 @@ def load_env() -> dict:
     if not os.path.exists(env_path):
         sys.exit(f"No .env at {env_path}")
     vals = dotenv_values(env_path)
+    if not vals.get("POSTGRES_USER"):
+        sys.exit(f"POSTGRES_USER is not set in {env_path}. This repo has a login of its own; there is no default user.")
     # Connection is through the local flyctl proxy, so host/port are local.
     port = os.environ.get("SLOTMATH_PG_PORT") or vals.get("POSTGRES_PROXY_PORT") or "5433"
     return {
         "host": os.environ.get("SLOTMATH_PG_HOST", "127.0.0.1"),
         "port": port,
         "dbname": vals.get("POSTGRES_DB", "cinderhaven"),
-        "user": vals.get("POSTGRES_USER", "postgres"),
+        "user": vals["POSTGRES_USER"],
         "password": vals.get("POSTGRES_PASSWORD", ""),
         "sslmode": os.environ.get("PGSSLMODE", "disable"),
     }
