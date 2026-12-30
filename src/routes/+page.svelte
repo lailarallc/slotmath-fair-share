@@ -177,6 +177,8 @@
 				Basis: retail scan revenue (CY2025). Over-covered = the scan-revenue scale by which a
 				cell's share of authorized slots exceeds its share of scan dollars (above the
 				{m.band_upper} band). Cinderhaven synthetic data ({universe.skus_total.all_time} SKUs, 6 retailers, {universe.stores_total.all_time} doors).
+				The index is counted from authorized slots and scan dollars. The dollar gap is estimated
+				from comparable-store scan revenue.
 			</p>
 
 			<aside class="crosslink">
