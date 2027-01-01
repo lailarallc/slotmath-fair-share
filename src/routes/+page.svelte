@@ -130,6 +130,7 @@
 				computes this number from your own authorized slots and scan dollars. See it first, and
 				walk into the reset with the answer already in hand.
 			</p>
+			<p class="invented">Cinderhaven Provisions is an invented company, and its figures are a synthetic dataset.</p>
 		</div>
 
 		<div class="block">
@@ -526,6 +527,12 @@
 		line-height: 1.6;
 		color: var(--ll-london-20);
 		margin: 0;
+	}
+
+	.invented {
+		font-size: 14px;
+		color: var(--ll-london-35);
+		margin: 12px 0 0;
 	}
 
 	/* Blocks / section rhythm */
